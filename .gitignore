@@ -1,0 +1,10 @@
+# Entorno virtual de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Archivos CAD generados temporalmente en las pruebas
+salidas/
+
+# Configuraciones locales de VS Code
+.vscode/

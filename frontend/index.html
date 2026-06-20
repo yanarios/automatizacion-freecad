@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAD Paramétrico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__logo">
+            <span class="logo__icono">⬡</span>
+            <span class="logo__texto">AutoCAD <strong>Paramétrico</strong></span>
+        </div>
+        <nav class="header__nav">
+            <span class="nav__version">v1.0</span>
+        </nav>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <main class="layout">
+
+        <!-- SIDEBAR: selector de componente -->
+        <aside class="sidebar">
+            <p class="sidebar__label">COMPONENTE</p>
+            <ul class="sidebar__menu" id="menu">
+                <li class="menu__item menu__item--activo" data-componente="eje">
+                    <span class="item__icono">◈</span> Eje
+                </li>
+                <li class="menu__item" data-componente="resorte">
+                    <span class="item__icono">◎</span> Resorte
+                </li>
+                <!-- Nuevos componentes se agregan acá -->
+            </ul>
+        </aside>
+
+        <!-- PANEL CENTRAL: formulario dinámico -->
+        <section class="panel" id="panel">
+            <!-- app.js inyecta el contenido acá -->
+        </section>
+
+        <!-- PANEL DERECHO: resultados -->
+        <section class="resultados" id="resultados">
+            <p class="resultados__placeholder">Los resultados aparecerán aquí.</p>
+        </section>
+
+    </main>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
