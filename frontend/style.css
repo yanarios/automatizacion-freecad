@@ -549,3 +549,59 @@ html, body {
     border-color: var(--accent);
     color: var(--accent);
 }
+
+.historial-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--transition);
+}
+
+.historial-card:hover {
+    border-color: var(--accent-dim);
+}
+
+.historial-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--bg-hover);
+    border-bottom: 1px solid var(--border);
+}
+
+.historial-componente {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+}
+
+.historial-fecha {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-label);
+}
+
+.historial-card__body {
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.historial-param {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: var(--bg-hover);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.historial-param strong {
+    color: var(--text-primary);
+}

@@ -1,19 +1,18 @@
-// =========================================
-// CONFIGURACIÓN
-// =========================================
 const API_BASE = "http://localhost:5000/api/calcular";
 
 import { renderEje }     from "./components/eje.js";
 import { renderResorte } from "./components/resorte.js";
+import { renderHistorial } from "./components/historial.js";
+import { renderChaveta } from "./components/chaveta.js";
+import { renderEngranaje } from "./components/engranaje.js";
 
 const COMPONENTES = {
-    eje:     renderEje,
-    resorte: renderResorte,
+    eje:       renderEje,
+    resorte:   renderResorte,
+    chaveta:   renderChaveta,
+    engranaje: renderEngranaje,
+    historial: renderHistorial,
 };
-
-// =========================================
-// ELEMENTOS DEL DOM
-// =========================================
 const panel      = document.getElementById("panel");
 const resultados = document.getElementById("resultados");
 const menuItems  = document.querySelectorAll(".menu__item");
@@ -21,36 +20,37 @@ const menuItems  = document.querySelectorAll(".menu__item");
 // =========================================
 // ROUTER
 // =========================================
-function cargarComponente(nombre) {
+async function cargarComponente(nombre) {
     const renderFn = COMPONENTES[nombre];
     if (!renderFn) return;
 
     panel.style.opacity = "0";
     panel.style.transform = "translateY(6px)";
 
-    setTimeout(() => {
-        panel.innerHTML = "";
-        resultados.innerHTML = `<p class="resultados__placeholder">Los resultados aparecerán aquí.</p>`;
+    // Pequeña pausa para la animación de salida
+    await new Promise(r => setTimeout(r, 160));
 
-        renderFn(panel);
+    panel.innerHTML = "";
+    resultados.innerHTML = `<p class="resultados__placeholder">Los resultados aparecerán aquí.</p>`;
 
-        const form = panel.querySelector("form");
-        if (form) {
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (!validarForm(form)) return;
-                manejarCalculo(nombre, form);
-            });
-        }
+    await renderFn(panel);
 
-        panel.style.transition = "opacity 0.22s ease, transform 0.22s ease";
-        panel.style.opacity = "1";
-        panel.style.transform = "translateY(0)";
-    }, 160);
+    const form = panel.querySelector("form");
+    if (form) {
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!validarForm(form)) return;
+            manejarCalculo(nombre, form);
+        });
+    }
+
+    panel.style.transition = "opacity 0.22s ease, transform 0.22s ease";
+    panel.style.opacity = "1";
+    panel.style.transform = "translateY(0)";
 }
 
 // =========================================
-// VALIDACIÓN (centralizada acá)
+// VALIDACIÓN
 // =========================================
 function validarCampo(input) {
     const val = parseFloat(input.value);
@@ -80,7 +80,7 @@ function validarForm(form) {
 }
 
 // =========================================
-// CÁLCULO — fetch a Flask
+// CÁLCULO
 // =========================================
 async function manejarCalculo(componente, form) {
     const btn = form.querySelector(".btn-calcular");
@@ -114,9 +114,6 @@ async function manejarCalculo(componente, form) {
     }
 }
 
-// =========================================
-// HELPERS — formulario
-// =========================================
 function obtenerDatosForm(form) {
     const datos = {};
     form.querySelectorAll("input[name], select[name]").forEach(el => {
@@ -126,7 +123,7 @@ function obtenerDatosForm(form) {
 }
 
 // =========================================
-// RENDER — resultados
+// RENDER RESULTADOS
 // =========================================
 function mostrarCargando() {
     resultados.innerHTML = `
@@ -276,7 +273,6 @@ function iniciarVisor(urlStl) {
             color:     0x00d4ff,
             specular:  0x222244,
             shininess: 80,
-            wireframe: false,
         });
 
         const mesh = new THREE.Mesh(geometry, material);
@@ -284,7 +280,6 @@ function iniciarVisor(urlStl) {
         camera.position.set(maxDim * 1.5, maxDim * 0.8, maxDim * 1.5);
         camera.lookAt(0, 0, 0);
 
-        // Controles de órbita manual
         let isDragging = false, prevX = 0, prevY = 0;
         canvas.addEventListener("mousedown", (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
         canvas.addEventListener("mouseup",   () => { isDragging = false; });
@@ -311,7 +306,7 @@ function iniciarVisor(urlStl) {
 }
 
 // =========================================
-// HELPERS — formato
+// HELPERS
 // =========================================
 function formatearTitulo(str) {
     return str.replace(/_/g, " ").toUpperCase();
@@ -332,8 +327,5 @@ menuItems.forEach(item => {
     });
 });
 
-// =========================================
-// INICIO
-// =========================================
 const inicial = document.querySelector(".menu__item--activo");
 if (inicial) cargarComponente(inicial.dataset.componente);
